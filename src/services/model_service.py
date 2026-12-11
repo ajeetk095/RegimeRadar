@@ -47,7 +47,7 @@ def clear_memory_caches() -> None:
                 pass
 
 
-@_cache(ttl=6 * 3600, max_entries=6)
+@_cache(ttl=600, max_entries=8)       # live prices are end-of-day / delayed; re-download at most every 10 minutes
 def load_data(mode: str, pair: str, start: str, end: str, upload_bytes: bytes | None = None, need_vix: bool = False) -> dp.PriceData:
     if pair not in PAIR_OPTIONS:
         raise dp.DataError(f"Unknown pair '{pair}'.")
@@ -66,7 +66,7 @@ def load_data(mode: str, pair: str, start: str, end: str, upload_bytes: bytes | 
     return dp.load_live(pair, start, end, need_vix=need_vix)
 
 
-@_cache(max_entries=8)
+@_cache(ttl=600, max_entries=8)
 def fit_regimes(mode: str, pair: str, start: str, end: str, upload_bytes: bytes | None = None) -> dict:
     """Markov-switching fit on SPY log returns. Errors are returned (not raised) so the UI can show the documented fallback."""
     data = load_data(mode, pair, start, end, upload_bytes)
@@ -91,6 +91,11 @@ def run_pipeline(mode: str, start: str, end: str, settings: StrategySettings, up
     eg = engle_granger(px[t1], px[t2], t1, t2)
     z = zscore_for(eg, s.z_mode, s.z_window)
     reg = fit_regimes(mode, s.pair, start, end, upload_bytes)
+    if not reg.get("error") and reg["smoothed_low"].index.max() != px.index.max():      # cached fit older than the freshly loaded prices
+        for attr in ("clear", "cache_clear"):
+            if hasattr(fit_regimes, attr):
+                getattr(fit_regimes, attr)()
+        reg = fit_regimes(mode, s.pair, start, end, upload_bytes)
     warnings: list[str] = []
     source = s.regime_source
     if source == "ms_ar" and reg.get("error"):

@@ -52,6 +52,22 @@ PAGE_GUIDES: dict[str, dict] = {
                 "the same pair, window and default settings; simulated or custom runs will differ by design."}],
         "examples": ["Explain this page", "Did the hypothesis hold?", "Why does Strategy 2 have more trades?", "What is the verdict based on?"],
     },
+    "live": {
+        "title": "Live Simulation",
+        "purpose": "Runs both strategies on real market data downloaded now: a recent window with the latest signal, and a 30-year history to today.",
+        "how_to_read": ["Press Run simulation in a tab to download data and run the model.",
+                        "Latest market tab: the signal panel shows the z-score, the regime probability, whether the filter is ON and each strategy's position after the most recent close.",
+                        "30-year tab: the same strategies over the longest history all three tickers share; a warning states the real start date if an ETF launched later; a calendar-year table shows consistency.",
+                        "Real-time-valid mode uses filtered probabilities and a rolling z-score so nothing peeks at future data."],
+        "controls": ["Real-time-valid checkbox, years of history, auto-refresh (latest tab), pair and rules from the sidebar."],
+        "caveats": ["Yahoo Finance data are end-of-day and delayed, not tick-by-tick.", "A simulation is an in-sample replay, not a forecast or advice.",
+                    "One hedge ratio over many years may not describe the pair throughout; check the ADF warning."],
+        "faq": [{"keywords": ["real time", "real-time", "live", "delay"], "answer":
+                 "The data come from Yahoo Finance daily bars, which can lag by about 15 minutes or more during market hours. This is the latest available data, not a tick-by-tick feed."},
+                {"keywords": ["30", "years", "history", "start"], "answer":
+                 "The 30-year tab requests data from 30 years ago, but the run starts on the first day when SPY and both ETFs all have data. If an ETF launched later, a warning says so and nothing is filled in."}],
+        "examples": ["Explain this page", "What is today's signal?", "Why does the history start later than 30 years?"],
+    },
     "data": {
         "title": "Data and Pair Selection",
         "purpose": "Shows exactly which prices went into the analysis, where they came from, and whether they are clean.",

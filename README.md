@@ -9,6 +9,7 @@ Interactive Streamlit app (formerly "Regime-Aware Pairs Trader") that rebuilds t
 ## What it does
 | Page | Content |
 |---|---|
+| Live Simulation | Real market data with a Run button: latest signal on a recent window, and a 30-year history to today (starts on the first day SPY and both ETFs all have data) |
 | Strategy Dashboard | Verdict, Sharpe / drawdown / return / trades, equity and drawdown charts, what-if panel, comparison with the notebook's printed numbers |
 | Data and Pair Selection | Provenance, quality report, prices, CSV upload |
 | Cointegration (Student B) | Engle-Granger hedge ratio, ADF test, half-life, z-score |

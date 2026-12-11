@@ -29,6 +29,7 @@ st.subheader("Where to go")
 st.markdown("""
 | Page | What it answers |
 |---|---|
+| **Live Simulation** | Real market data: latest signal, and a 30-year history to today, each with a Run button. |
 | **Strategy Dashboard** | Did the regime filter improve the pairs trade? One-screen verdict, equity and drawdown. |
 | **Data and Pair Selection** | Which prices were used, where they came from, and are they clean? |
 | **Cointegration (Student B)** | Hedge ratio, ADF test on the spread, half-life. |
