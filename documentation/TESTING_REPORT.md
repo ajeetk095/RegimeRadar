@@ -1,0 +1,2 @@
+# Testing report
+`pytest -q`: See pytest output; 83 tests passed offline (notebook parity, strategy, models, data pipeline/upload, AI with mocked LLM, contact/secrets, every page via Streamlit AppTest on simulated data, sidebar buttons, placebo run, pair switch). NOT tested (network blocked in the build sandbox): live Yahoo/FRED downloads, real SMTP/Formspree delivery, real LLM calls, real-data numbers.

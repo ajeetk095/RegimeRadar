@@ -1,0 +1,2 @@
+# Limitations
+In-sample; one pair per run; one five-year window with one severe stress episode; smoothed probabilities and full-sample statistics are look-ahead by default (use Filtered / Rolling to remove); flat costs, no borrow/slippage/capacity; Yahoo/FRED delayed; BDS shows dependence not its form; AI answers are interpretations of the computed context, not verified facts; no claim of live outperformance is made.

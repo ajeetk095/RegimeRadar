@@ -1,0 +1,2 @@
+# Security
+No credentials in source, notebooks or docs. `.streamlit/secrets.toml` is git-ignored; only `secrets.toml.example` with placeholders is committed. CI fails if secrets.toml exists or a 32-hex/`sk-` string appears in py/toml/ipynb files. Contact form: validation, header-injection stripping, honeypot, cooldown, consent. Uploads: size/format validation. The original notebook's hard-coded FRED key was removed from the repo copy; **rotate that key at FRED**, since it exists in the original file you submitted.
