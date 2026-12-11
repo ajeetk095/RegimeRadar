@@ -174,7 +174,7 @@ PAGE_GUIDES: dict[str, dict] = {
         "controls": ["Question box, explanation style, clear chat."],
         "caveats": ["The assistant does not verify market facts and gives no investment advice."],
         "faq": [],
-        "examples": ["Did the hypothesis hold?", "Summarise the results", "What are the limitations?"],
+        "examples": ["Did the hypothesis hold?", "Summarise the results", "What do you recommend we do next?", "What are the limitations?"],
     },
     "method": {
         "title": "Report and Methodology",

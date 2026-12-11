@@ -9,6 +9,8 @@ from src.analytics.strategy import run_both
 from src.analytics.performance import post_mortem, improvement_claims, verdict as verdict_fn
 from src.models.regime import regime_filter
 from src.utils.config import COVID_WINDOW
+from src.visualization.discussion import discussion_panel, figure
+from src.utils.figures import table_caption
 
 sel, b = start_page("Strategy Dashboard", "📊", "dash")
 run, s = b["run"], b["settings"]
@@ -34,19 +36,20 @@ cum1, cum2 = run["sum1"]["cum"][m], run["sum2"]["cum"][m]
 dd1, dd2 = run["sum1"]["drawdown"][m], run["sum2"]["drawdown"][m]
 opts = st.multiselect("Charts to show", ["Equity", "Drawdown", "Filter state", "Spread z-score"], default=["Equity", "Drawdown", "Filter state"])
 if "Equity" in opts:
-    st.plotly_chart(ch.equity_chart(cum1 / cum1.iloc[0], cum2 / cum2.iloc[0], run["filter_on"][m]), width="stretch")
+    figure(ch.equity_chart(cum1 / cum1.iloc[0], cum2 / cum2.iloc[0], run["filter_on"][m]), "equity")
 if "Drawdown" in opts:
-    st.plotly_chart(ch.drawdown_chart(dd1, dd2), width="stretch")
+    figure(ch.drawdown_chart(dd1, dd2), "drawdown")
 if "Filter state" in opts:
-    st.plotly_chart(ch.filter_state_chart(run["filter_on"][m]), width="stretch")
+    figure(ch.filter_state_chart(run["filter_on"][m]), "filter")
 if "Spread z-score" in opts:
-    st.plotly_chart(ch.z_chart(b["z"][m], s.entry_z, s.exit_z, run["pos1"][m]), width="stretch")
+    figure(ch.z_chart(b["z"][m], s.entry_z, s.exit_z, run["pos1"][m]), "zscore")
 st.caption("The window only changes what is displayed; the results above use the full loaded period.")
 
 st.subheader("Results table")
 tbl = pd.DataFrame({"Strategy 1 (Always-On)": s1, "Strategy 2 (Regime-Filtered)": s2}).T
 st.dataframe(tbl.style.format({"Cumulative Return": "{:.2%}", "Annualized Sharpe Ratio": "{:.3f}", "Maximum Drawdown (%)": "{:.2%}",
                                "Number of Trades": "{:.0f}", "% Time Active": "{:.1%}"}), width="stretch")
+st.caption(table_caption("perf"))
 show_data(tbl, "Inspect and download the results table", "results_table")
 
 with st.expander("🧪 What-if: re-run with alternative rules (does not change the sidebar)"):
@@ -75,5 +78,6 @@ else:
     st.info("Shown only on live or historical data with the assignment's default settings and the gold pair. "
             "This run uses simulated/uploaded data, another pair, or customised settings, so it is not comparable.")
 
+discussion_panel("dash", b)
 page_assistant("dash", b)
 profile_footer()

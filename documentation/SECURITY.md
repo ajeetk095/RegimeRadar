@@ -1,2 +1,5 @@
 # Security
 No credentials in source, notebooks or docs. `.streamlit/secrets.toml` is git-ignored; only `secrets.toml.example` with placeholders is committed. CI fails if secrets.toml exists or a 32-hex/`sk-` string appears in py/toml/ipynb files. Contact form: validation, header-injection stripping, honeypot, cooldown, consent. Uploads: size/format validation. The original notebook's hard-coded FRED key was removed from the repo copy; **rotate that key at FRED**, since it exists in the original file you submitted.
+
+## Forum
+Posts are public, stored in `data/cache/forum.jsonl` (git-ignored), validated (length, control characters, links and emails blocked, honeypot, 20 s cooldown, 500-post cap) and rendered as plain text, never as HTML/Markdown. On Streamlit Community Cloud the file resets on restart; use an external database if permanent storage is needed. Set `FORUM_ENABLED = "false"` in secrets to switch it off. There is no moderation UI: delete lines in the file or disable the forum if abused.

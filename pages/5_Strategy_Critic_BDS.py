@@ -6,6 +6,8 @@ from src.visualization.dashboards import card, fmt, show_data, start_page
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
 from src.utils.config import NOTEBOOK_REFERENCE as R
+from src.visualization.discussion import discussion_panel, figure
+from src.utils.figures import table_caption
 
 sel, b = start_page("Strategy Critic: BDS test (Student A)", "🔍", "bds")
 bd = b["bds"]
@@ -22,13 +24,14 @@ else:
                 "i.i.d., not what the dependence is or that it can be traded.")
     else:
         st.info("Few combinations reject independence: little evidence of non-linear dependence in this sample.")
-    st.plotly_chart(ch.bds_chart(bd["pivot"]), width="stretch")
-    st.plotly_chart(ch.acf_like_hist(bd["residual"]), width="stretch")
+    figure(ch.bds_chart(bd["pivot"]), "bds")
+    figure(ch.acf_like_hist(bd["residual"]), "resid")
     st.dataframe(bd["table"].style.format({"bds_stat": "{:.3f}", "p_value": "{:.4f}"}), width="stretch", hide_index=True)
     show_data(bd["table"], "Download the BDS table", "bds")
     if sel.settings.is_faithful and sel.settings.pair == R["pair"]:
         st.caption(f"Submitted notebook (real data, printed): AR(1) coefficient {R['ar1_coef']}, {R['bds_share_rejecting']:.0%} of combinations reject.")
 st.caption("Flat days (no position) are dropped, as in the notebook, because the BDS test assumes a continuous series. The sample is short, so read p-values with care.")
 
+discussion_panel("bds", b)
 page_assistant("bds", b)
 profile_footer()

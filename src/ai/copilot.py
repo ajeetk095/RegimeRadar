@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..utils.validation import validate_user_question
+from ..analytics import narrative as nv
 from .context_builder import to_json
 from .llm_client import LLMUnavailable, chat, load_config
 from .page_guides import guide_for, guide_markdown, match_faq
@@ -35,7 +36,7 @@ def _stats_line(name, s):
             f"active {_pct(s.get('% Time Active'))}.")
 
 
-def fallback_answer(question: str, ctx: dict) -> str:
+def fallback_answer(question: str, ctx: dict, bundle: dict | None = None) -> str:
     q = question.lower()
     page_id = ctx.get("page_id")
     has_results = "strategy_1_always_on" in ctx
@@ -49,6 +50,12 @@ def fallback_answer(question: str, ctx: dict) -> str:
             if faq and not overview:
                 body += f"\n\n_(Page: {guide_for(page_id)['title']}. Ask \"Explain this page\" for a full walkthrough.)_"
             return body + "\n\n_Answered from the page guide (rule-based; no LLM configured or LLM unavailable)._"
+    if bundle is not None and any(k in q for k in ["recommend", "course of action", "what should", "should we", "should i", "portfolio manager", "next step", "adopt", "worth"]):
+        return "\n\n".join(nv.recommendation(bundle)) + "\n\n_Rule-based; generated from the current results, so it changes when they change._"
+    if bundle is not None and "interview" in q:
+        return "\n\n".join(f"**{who}.** {qq}\n\n" + "\n\n".join(ps) for qq, who, ps in nv.interview(bundle)) + "\n\n_Draft talking points; rewrite in your own words._"
+    if bundle is not None and any(k in q for k in ["discuss", "why did", "why does", "why do", "explain the result", "interpret"]):
+        return "\n\n".join(nv.results_discussion(bundle)) + "\n\n_Generated from the current results._"
     parts = []
     d = ctx.get("data", {})
     if str(d.get("status", "")).upper().startswith("SIMULATED"):
@@ -111,12 +118,12 @@ def fallback_answer(question: str, ctx: dict) -> str:
     return "\n\n".join(parts)
 
 
-def ask(question: str, ctx: dict, style: str = "Executive summary", history: list[dict] | None = None) -> CopilotAnswer:
+def ask(question: str, ctx: dict, style: str = "Executive summary", history: list[dict] | None = None, bundle: dict | None = None) -> CopilotAnswer:
     question = validate_user_question(question)
     cfg = load_config()
     keys = list(ctx.keys())
     if not cfg.configured:
-        return CopilotAnswer(fallback_answer(question, ctx), "Rule-based fallback", keys,
+        return CopilotAnswer(fallback_answer(question, ctx, bundle), "Rule-based fallback", keys,
                              "No LLM API key configured — showing a rule-based answer.")
     msgs = [{"role": "system", "content": SYSTEM_PROMPT + (PAGE_RULES if ctx.get("page_id") else "")}]
     for h in (history or [])[-6:]:
@@ -131,5 +138,5 @@ def ask(question: str, ctx: dict, style: str = "Executive summary", history: lis
     try:
         return CopilotAnswer(chat(msgs, cfg), f"LLM ({cfg.model})", keys)
     except LLMUnavailable as exc:
-        return CopilotAnswer(fallback_answer(question, ctx), "Rule-based fallback", keys,
+        return CopilotAnswer(fallback_answer(question, ctx, bundle), "Rule-based fallback", keys,
                              f"LLM unavailable ({exc}) — showing a rule-based answer.")

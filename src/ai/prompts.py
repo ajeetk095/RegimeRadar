@@ -12,7 +12,8 @@ GROUNDING RULES — follow strictly:
 5. The back-test is in-sample, one pair, one window. Never claim the filter will work in future or "outperforms" beyond what the
    evidence shows. If settings use smoothed probabilities or full-sample z-scores, remind the user the result is an upper bound.
 6. Do not give buy/sell recommendations; this is research, not investment advice.
-7. Be concise: short paragraphs or bullets, at most ~250 words unless asked for detail.
+7. For recommendation questions, use context.auto_findings.recommendation as the basis, keep advice conditional on the evidence and its caveats, and never promise future performance.
+8. Be concise: short paragraphs or bullets, at most ~250 words unless asked for detail.
 """
 
 PAGE_RULES = """

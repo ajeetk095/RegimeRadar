@@ -6,6 +6,8 @@ from src.visualization import charts as ch
 from src.visualization.dashboards import start_page
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel, figure
+from src.utils.figures import table_caption
 
 sel, b = start_page("Robustness Lab (extension)", "🛡", "robust")
 st.info("These checks go **beyond the assignment**. They test whether the result is fragile; they do not prove the strategy will work.")
@@ -30,6 +32,7 @@ if st.button("Run placebo test", key="sim_placebo_run"):
         st.session_state["sim_placebo"] = ms.placebo(b, n)
         st.session_state["sim_placebo_actual"] = (b["run"]["sum2"]["stats"]["Annualized Sharpe Ratio"], b["run"]["sum2"]["stats"]["Maximum Drawdown (%)"])
 pl = st.session_state.get("sim_placebo")
+placebo_text = None
 if pl is not None:
     a_sh, a_dd = st.session_state["sim_placebo_actual"]
     sh = pl["sharpe"][~np.isnan(pl["sharpe"])]
@@ -37,8 +40,11 @@ if pl is not None:
     st.plotly_chart(ch.placebo_hist(pl["max_dd"] * 100, a_dd * 100, "Maximum drawdown of random filters", "Max drawdown (%)"), width="stretch")
     st.write(f"Random filters matched or beat the real filter's Sharpe ratio in **{(sh >= a_sh).mean():.0%}** of paths and its drawdown in "
              f"**{(pl['max_dd'] >= a_dd).mean():.0%}** of paths (n = {len(pl['sharpe'])}). A low share is evidence against pure luck, not proof.")
+    placebo_text = (f"**Placebo test.** Random filters with the same persistence matched or beat the real filter's Sharpe ratio in {(sh >= a_sh).mean():.0%} of {len(pl['sharpe'])} paths "
+                    f"and its drawdown in {(pl['max_dd'] >= a_dd).mean():.0%}; a low share argues against pure luck but does not prove skill.")
 elif pl is None and "sim_placebo_actual" in st.session_state:
     st.warning("Placebo test needs Markov-switching regimes, which are not available in this run.")
 
+discussion_panel("robust", b, {"rb": rb, "placebo": placebo_text})
 page_assistant("robust", b)
 profile_footer()

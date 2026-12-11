@@ -54,7 +54,7 @@ def page_assistant(page_id: str, bundle=None) -> None:
             hist.append({"role": "user", "content": q})
             try:
                 with st.spinner("Thinking…"):
-                    ans = ask(q, _context(page_id, bundle), "Plain-language explanation", hist[:-1])
+                    ans = ask(q, _context(page_id, bundle), "Plain-language explanation", hist[:-1], bundle)
                 text = ans.text + f"\n\n_Source: {ans.source}._"
                 if ans.warning:
                     text += f"\n\n⚠ {ans.warning}"

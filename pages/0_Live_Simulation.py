@@ -11,6 +11,7 @@ from src.visualization import charts as ch
 from src.visualization.dashboards import card, fmt, show_data, start_page, status_banner
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel
 
 sel, _ = start_page("Live Simulation", "📡", "live", need_bundle=False)
 
@@ -165,5 +166,7 @@ with tab2:
                "2022 rate shock, for as many of those years as all three tickers actually have data.")
     tab_body("history30", start_30, True, False)
 
-page_assistant("live", st.session_state.get("sim_latest", {}).get("bundle") or st.session_state.get("sim_history30", {}).get("bundle"))
+_live_b = st.session_state.get("sim_latest", {}).get("bundle") or st.session_state.get("sim_history30", {}).get("bundle")
+discussion_panel("live", _live_b)
+page_assistant("live", _live_b)
 profile_footer()

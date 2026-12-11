@@ -9,6 +9,7 @@ from src.utils.validation import ValidationError
 from src.visualization.page_assistant import page_assistant
 from src.visualization.dashboards import page_setup, sidebar
 from src.visualization.profile import avatar_html, links_html, profile_footer
+from src.visualization.discussion import discussion_panel
 
 page_setup("Developer", "👤")
 sidebar()
@@ -90,5 +91,6 @@ with right:
                 (st.success if ok else st.error)(msg)
     st.caption("Messages are delivered by email and not stored by this app.")
 
+discussion_panel("developer", None)
 page_assistant("developer", None)
 profile_footer()

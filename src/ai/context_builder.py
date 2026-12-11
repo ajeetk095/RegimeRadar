@@ -53,6 +53,12 @@ def build_context(b: dict, extra: dict | None = None) -> dict:
                                          "strategy_1_window_return": _num(p["s1_return"]), "strategy_2_window_return": _num(p["s2_return"])}
     if s.is_faithful and d.status.value.startswith(("Latest", "Historical")):
         ctx["submitted_notebook_reference_(not_computed_here)"] = {k: v for k, v in NOTEBOOK_REFERENCE.items() if k in ("strategy1", "strategy2", "hedge_ratio", "adf_stat", "pct_time_active")}
+    try:
+        from ..analytics import narrative as nv
+        ctx["auto_findings"] = {"results_discussion": nv.results_discussion(b)[:3], "recommendation": nv.recommendation(b),
+                                "caveats": nv.caveat(b)}
+    except (KeyError, TypeError, ValueError):
+        pass
     if extra:
         ctx.update(extra)
     return ctx

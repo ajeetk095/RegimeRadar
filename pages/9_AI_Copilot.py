@@ -8,6 +8,7 @@ from src.utils.config import get_secret
 from src.utils.validation import ValidationError
 from src.visualization.dashboards import start_page
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel
 
 sel, b = start_page("AI Copilot", "🤖", "copilot")
 st.caption("An interpretation layer over the computed outputs. It receives a validated JSON snapshot and tags statements as [Data], [Model] or "
@@ -29,7 +30,8 @@ with st.expander("Context sent to the AI (validated outputs)"):
     st.code(to_json(ctx), language="json")
 
 examples = ["Did the hypothesis hold?", "Summarise the results", "Is the pair cointegrated?", "What do the two regimes look like?",
-            "What did the BDS test find?", "What happened in March 2020?", "What are the limitations?"]
+            "What did the BDS test find?", "What happened in March 2020?", "What are the limitations?",
+            "What do you recommend we do next?", "What should a portfolio manager do with this result?", "Draft my interview answers"]
 st.markdown("**Try a question:**")
 ec = st.columns(3)
 for i, q in enumerate(examples):
@@ -49,7 +51,7 @@ if q:
     with st.chat_message("assistant"):
         try:
             with st.spinner("Thinking…"):
-                ans = ask(q, ctx, style, st.session_state["chat"][:-1])
+                ans = ask(q, ctx, style, st.session_state["chat"][:-1], b)
             if ans.warning:
                 st.info(ans.warning)
             st.markdown(ans.text)
@@ -62,4 +64,5 @@ if st.session_state["chat"] and st.button("Clear conversation"):
     st.session_state["chat"] = []
     st.rerun()
 st.caption("Not investment advice. The AI has not verified any market fact; all numbers come from the context above.")
+discussion_panel("copilot", b)
 profile_footer()

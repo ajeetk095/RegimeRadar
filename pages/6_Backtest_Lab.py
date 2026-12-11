@@ -6,6 +6,8 @@ from src.visualization import charts as ch
 from src.visualization.dashboards import show_data, start_page
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel, figure
+from src.utils.figures import table_caption
 
 sel, b = start_page("Backtest Lab", "🧪", "backtest")
 run, s = b["run"], b["settings"]
@@ -17,11 +19,12 @@ st.markdown(f"**Rules:** long the spread when z < −{s.entry_z:g}, short when z
 tbl = pd.DataFrame({"Strategy 1 (Always-On)": s1, "Strategy 2 (Regime-Filtered)": s2}).T
 st.dataframe(tbl.style.format({"Cumulative Return": "{:.2%}", "Annualized Sharpe Ratio": "{:.3f}", "Maximum Drawdown (%)": "{:.2%}",
                                "Number of Trades": "{:.0f}", "% Time Active": "{:.1%}"}), width="stretch")
+st.caption(table_caption("perf"))
 st.caption("Number of Trades counts every position change, so one round trip counts as two (entry and exit).")
 
-st.plotly_chart(ch.equity_chart(run["sum1"]["cum"], run["sum2"]["cum"], run["filter_on"]), width="stretch")
-st.plotly_chart(ch.drawdown_chart(run["sum1"]["drawdown"], run["sum2"]["drawdown"]), width="stretch")
-st.plotly_chart(ch.filter_state_chart(run["filter_on"]), width="stretch")
+figure(ch.equity_chart(run["sum1"]["cum"], run["sum2"]["cum"], run["filter_on"]), "equity")
+figure(ch.drawdown_chart(run["sum1"]["drawdown"], run["sum2"]["drawdown"]), "drawdown")
+figure(ch.filter_state_chart(run["filter_on"]), "filter")
 
 st.subheader("Cost accounting")
 cd1, cd2 = float(run["ret1"]["cost_returns"].sum()), float(run["ret2"]["cost_returns"].sum())
@@ -54,5 +57,6 @@ try:
 except Exception as exc:  # noqa: BLE001
     st.warning(f"Excel/PDF export unavailable: {type(exc).__name__}")
 
+discussion_panel("backtest", b)
 page_assistant("backtest", b)
 profile_footer()

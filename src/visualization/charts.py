@@ -47,9 +47,10 @@ def pair_prices(px: pd.DataFrame, t1: str, t2: str) -> go.Figure:
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     fig.add_scatter(x=px.index, y=px[t1], name=t1, line=dict(color=AMBER, width=1.5), secondary_y=False)
     fig.add_scatter(x=px.index, y=px[t2], name=t2, line=dict(color=PURPLE, width=1.5), secondary_y=True)
-    fig.update_yaxes(title_text=f"{t1} price (USD)", secondary_y=False, gridcolor=GRID)
+    style(fig, f"{t1} vs {t2} price levels", "Each leg has its own axis so both are readable", 380, xtitle="Date")
+    fig.update_yaxes(title_text=f"{t1} price (USD)", secondary_y=False, gridcolor=GRID)      # after style(), which resets axis titles
     fig.update_yaxes(title_text=f"{t2} price (USD)", secondary_y=True, showgrid=False)
-    return style(fig, f"{t1} vs {t2} price levels", "Each leg has its own axis so both are readable", 380, xtitle="Date")
+    return fig
 
 
 def single_price(s: pd.Series, name: str) -> go.Figure:
@@ -133,13 +134,13 @@ def postmortem_charts(pm: dict, z: pd.Series, entry: float, exit_: float, window
     f = pm["filter"]
     fig.add_scatter(x=f.index, y=f.astype(int), fill="tozeroy", line=dict(width=0, shape="hv"), fillcolor="rgba(52,211,153,0.35)",
                     name="Filter ON", row=3, col=1)
-    fig.update_yaxes(title_text="Growth of $1", row=1, col=1)
-    fig.update_yaxes(title_text="z (std. dev.)", row=2, col=1)
-    fig.update_yaxes(title_text="State", tickvals=[0, 1], ticktext=["OFF", "ON"], range=[0, 1.1], row=3, col=1)
-    fig.update_xaxes(title_text="Date", row=3, col=1)
     style(fig, f"Post-mortem: {window[0]} to {window[1]}", "", 760)
     fig.update_xaxes(gridcolor=GRID)
     fig.update_yaxes(gridcolor=GRID)
+    fig.update_yaxes(title_text="Growth of $1", row=1, col=1)           # titles set after style(), which resets them
+    fig.update_yaxes(title_text="z (std. dev.)", row=2, col=1)
+    fig.update_yaxes(title_text="State", tickvals=[0, 1], ticktext=["OFF", "ON"], range=[0, 1.1], row=3, col=1)
+    fig.update_xaxes(title_text="Date", row=3, col=1)
     return fig
 
 

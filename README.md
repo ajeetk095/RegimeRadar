@@ -18,8 +18,9 @@ Interactive Streamlit app (formerly "Regime-Aware Pairs Trader") that rebuilds t
 | Backtest Lab | Results table, trade logs, cost drag, CSV/Excel/PDF export |
 | March 2020 Post-Mortem | Crash-window analysis and computed evidence claims |
 | Robustness Lab | Extensions: threshold sweep, cost sweep, random-regime placebo |
+| Every page | **Discussion of these results** (auto-updates with the run, cites numbered figures and tables) and a **discussion forum** |
 | AI Copilot + per-page assistant | Grounded answers; rule-based fallback without an LLM key |
-| Report and Methodology / About / Developer | Executive summary, references, report-vs-notebook checks, team credit, contact form |
+| Report and Methodology / About / Developer | Executive summary, results and discussion, recommendation, student interpretations, theory with in-text citations, interview draft answers, MLA references, report-vs-notebook checks, Markdown/PDF report export, team credit, contact form |
 
 ## Data modes (always labelled in the UI)
 - **Live**: Yahoo Finance end-of-day prices (VIX from Yahoo, else FRED). Delayed, not real-time.

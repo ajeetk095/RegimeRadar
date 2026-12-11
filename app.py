@@ -4,6 +4,7 @@ from src.utils.config import APP_NAME, APP_TAGLINE, DISCLAIMER, MODE_LIVE
 from src.visualization.dashboards import card, page_setup, sidebar
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel
 
 page_setup("Home", "📈")
 sel = sidebar()
@@ -45,5 +46,6 @@ if sel.mode != MODE_LIVE:
     st.info("You are not on live data. Pick **Live (Yahoo Finance / FRED)** in the sidebar for market prices.")
 st.caption(DISCLAIMER)
 
+discussion_panel("home", None)
 page_assistant("home", None)
 profile_footer()

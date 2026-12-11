@@ -4,6 +4,7 @@ from src.utils.config import APP_NAME, APP_SHORT, APP_TAGLINE, DISCLAIMER, TEAM
 from src.visualization.dashboards import start_page
 from src.visualization.page_assistant import page_assistant
 from src.visualization.profile import profile_footer
+from src.visualization.discussion import discussion_panel
 
 start_page(f"About {APP_SHORT}", "ℹ️", "about", need_bundle=False)
 st.markdown(f"**{APP_NAME}: {APP_TAGLINE}**")
@@ -35,5 +36,6 @@ Python 3.11 · Streamlit · pandas / NumPy / SciPy · statsmodels · Plotly · y
 In-sample; one pair; one window; smoothed probabilities and full-sample statistics are look-ahead by default. See the Report and Methodology page.
 """)
 st.warning(DISCLAIMER)
+discussion_panel("about", None)
 page_assistant("about", None)
 profile_footer()
